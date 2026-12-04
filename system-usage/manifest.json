@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "system-usage",
+  "name": "系统占用",
+  "version": "1.0.3",
+  "version_code": 4,
+  "abi": 1,
+  "target": "band10pro-3.101.043",
+  "permissions": "full",
+  "icon": "icon.bin",
+  "module": "module.ko"
+}

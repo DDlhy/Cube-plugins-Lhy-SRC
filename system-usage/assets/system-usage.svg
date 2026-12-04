@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">系统占用</title>
+  <desc id="desc">浅色圆底、石墨色仪表盘和薄荷绿指针；下方三枚刻度代表 CPU、内存和储存。</desc>
+  <circle cx="48" cy="48" r="48" fill="#F2F5F2"/>
+  <path d="M22.885 62.5A29 29 0 1 1 73.115 62.5" fill="none" stroke="#D2DBD5" stroke-width="7" stroke-linecap="round"/>
+  <path d="M22.885 62.5A29 29 0 0 1 63.369 23.407" fill="none" stroke="#1C3028" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 48 63.5 32.5" fill="none" stroke="#1BBF8B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="7" fill="#1C3028"/>
+  <circle cx="48" cy="48" r="2.5" fill="#F2F5F2"/>
+  <rect x="31" y="71" width="8" height="4" rx="2" fill="#1C3028"/>
+  <rect x="44" y="71" width="8" height="4" rx="2" fill="#1BBF8B"/>
+  <rect x="57" y="71" width="8" height="4" rx="2" fill="#1C3028"/>
+</svg>
