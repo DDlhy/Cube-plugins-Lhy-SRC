@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "system-icons",
+  "name": "系统图标",
+  "version": "1.0.4",
+  "version_code": 5,
+  "abi": 1,
+  "target": "band10pro-3.101.043",
+  "permissions": "full",
+  "icon": "icon.bin",
+  "module": "module.ko"
+}
