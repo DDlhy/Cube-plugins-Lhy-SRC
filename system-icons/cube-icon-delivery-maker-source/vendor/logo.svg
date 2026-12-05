@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>系统图标 · 时钟、天气、心率与设置</title>
+  <circle cx="64" cy="64" r="64" fill="#ffffff"/>
+  <circle cx="64" cy="64" r="62.5" fill="none" stroke="#ffffff" stroke-opacity=".35"/>
+  <circle cx="42" cy="42" r="21" fill="#aaf0d0"/>
+  <circle cx="86" cy="42" r="21" fill="#ffe4a0"/>
+  <circle cx="42" cy="86" r="21" fill="#ffc0d2"/>
+  <circle cx="86" cy="86" r="21" fill="#ddc7ff"/>
+  <!-- Native app symbols remain legible at the actual 90px size. -->
+  <g fill="none" stroke="#199d76" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="42" cy="42" r="13" stroke-width="2.2"/>
+    <path d="M42 32v10l7 4" stroke-width="2.7"/>
+    <path d="M42 29v2M55 42h-2M42 55v-2M29 42h2" stroke-width="1.8"/>
+  </g>
+  <circle cx="42" cy="42" r="1.7" fill="#199d76"/>
+  <g stroke="#efad2c" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="81" cy="36" r="6" fill="#efad2c" stroke="none"/>
+    <path d="M81 26v-2m-7 5-1.4-1.4m-1 8.4h-2m4.4 7-1.4 1.4m17.8-14.8-1.4 1.4"/>
+  </g>
+  <path d="M77 53a7 7 0 0 1-1-13.9A9.5 9.5 0 0 1 94.2 39 7 7 0 0 1 97 53Z" fill="#ffffff"/>
+  <path d="M42 98 30.7 87.3C22.2 79.3 33.3 69.2 42 77.4c8.7-8.2 19.8 1.9 11.3 9.9Z" fill="#ed5482"/>
+  <path d="M29.5 85.3h7l3.2-5.8 4.5 12 3.1-6.2h7.2" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(86 86)" fill="#9863df">
+    <circle r="10.6"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(0)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(45)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(90)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(135)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(180)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(225)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(270)"/>
+    <rect x="-2.6" y="-14.5" width="5.2" height="7" rx="1.2" transform="rotate(315)"/>
+    <circle r="4.4" fill="#ddc7ff"/>
+  </g>
+  <path d="m64 58 1.5 4.5L70 64l-4.5 1.5L64 70l-1.5-4.5L58 64l4.5-1.5Z" fill="#ba9aee"/>
+</svg>

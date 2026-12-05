@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="description" content="离线制作 Cube 系统图标的 Lua 表盘投递包。">
+<title>Cube 图标投递器制作</title>
+<style>
+:root{--paper:#f8f9fc;--ink:#292c37;--muted:#767b8c;--line:#e9ebf2;--violet:#8c62d6;--violet-soft:#f1eafa;--mint:#a9ebcd;--pink:#ffc0d2;--yellow:#ffe4a0;--radius:22px;--shadow:0 8px 30px #3b2d6410;font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #b39ae7;outline-offset:3px}button,a{-webkit-tap-highlight-color:transparent}button svg{width:18px;height:18px;flex-shrink:0}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;border:1px solid var(--line);padding:9px 15px;background:white;color:var(--ink);transition:background .15s,transform .15s}button:hover:not(:disabled){background:#f7f5fb}button:active:not(:disabled){transform:translateY(1px)}a{color:var(--violet);text-decoration:none}a:hover{text-decoration:underline}.container{width:min(1136px,calc(100% - 64px));margin:auto}header{height:96px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:13px;align-items:center}.brand img{width:45px;height:45px;box-shadow:0 4px 12px #34204610;border-radius:50%}.brand strong{font-size:17px;letter-spacing:.4px}.brand span{font-size:12px;color:var(--muted);display:block;margin-top:3px}.local-badge{display:flex;align-items:center;gap:7px;color:#748379;font-size:12px;background:#f0f8f3;border:1px solid #e2efe6;padding:8px 11px;border-radius:99px}.local-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#63bd96}.intro{padding:20px 0 30px}.eyebrow{font-size:11px;letter-spacing:2px;color:#9b87b5;font-weight:650;margin-bottom:10px}.intro h1{margin:0;font-size:34px;letter-spacing:-1px;line-height:1.4;font-weight:720}.intro p{color:var(--muted);font-size:14px;line-height:1.8;margin:9px 0 0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:24px;align-items:start}.left{display:flex;flex-direction:column;gap:20px;min-width:0}.card{border:1px solid var(--line);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}.card-pad{padding:25px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.section-title h2{font-size:15px;margin:0;display:flex;align-items:center;gap:10px}.step{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:12px;color:#8661be;background:var(--violet-soft);font-weight:650}.tag{font-size:10px;letter-spacing:.5px;color:#9296a4;padding:5px 8px;background:#f7f8fb;border:1px solid #edf0f5;border-radius:7px;white-space:nowrap}.label-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.label-line label{font-size:12px;font-weight:600}.counter{font-size:10px;color:#a1a4af;font-variant-numeric:tabular-nums}.counter.invalid{color:#d65c7f}#pack-name{width:100%;border:1px solid #e4e5ee;border-radius:12px;background:#fdfdff;color:var(--ink);padding:12px 14px;min-height:48px;font-size:14px}#pack-name::placeholder{color:#b0b3bf}#pack-name[aria-invalid=true]{border-color:#e9a2b6}.path-box{display:flex;gap:12px;margin-top:15px;padding:12px 13px;background:#f8f9fc;border-radius:11px;align-items:center}.path-box svg{width:16px;height:16px;flex-shrink:0;stroke:#9a93aa}.path-text{min-width:0;flex:1}.path-text span{font-size:10px;color:#9397a4;display:block;margin-bottom:4px}.path-text code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#78758b;word-break:break-all;line-height:1.6}.copy{padding:6px;min-height:30px;background:transparent;border:none;color:#9a8ab2}.name-error{font-size:11px;color:#c85b78;margin-top:8px;min-height:0}.drop-zone{border:1.5px dashed #d9cdec;border-radius:17px;padding:30px 18px;background:linear-gradient(115deg,#f9f6ff,#fcfcff 65%);text-align:center;position:relative;cursor:pointer;transition:border-color .15s,background .15s}.drop-zone.drag{border-color:var(--violet);background:#eee5ff}.add-symbol{width:43px;height:43px;margin:0 auto 13px;display:grid;place-items:center;background:white;border:1px solid #eee7f7;border-radius:14px;box-shadow:0 4px 9px #7b5c9910;color:#9b7ac6}.add-symbol svg{width:23px;height:23px}.drop-zone strong{font-size:13px;font-weight:600;display:block}.drop-zone p{font-size:11px;color:#9995a7;line-height:1.8;margin:6px 0 15px}.drop-actions{display:flex;gap:8px;justify-content:center}.drop-actions button{min-height:34px;padding:6px 11px;font-size:11px;border-radius:9px}.drop-actions .pick{background:#9872d1;color:white;border-color:transparent}.drop-actions .pick:hover{background:#8961c4}.material-note{font-size:10px;line-height:1.8;color:#9b9eaa;margin:12px 0 0}.list-heading{display:flex;align-items:center;justify-content:space-between;margin-top:23px;margin-bottom:12px;gap:10px}.list-heading strong{font-size:12px}.list-heading span{font-weight:400;color:#a6a8b3;margin-left:5px}.text-button{border:none;background:none;padding:4px 0;min-height:26px;font-size:11px;color:#a0a3af}.text-button:hover:not(:disabled){background:none;color:#8764b9}.empty{text-align:center;padding:32px 10px 22px;border-top:1px solid #f2f3f6}.empty .dots{display:flex;justify-content:center;gap:6px;margin-bottom:13px}.dots i{width:17px;height:17px;border-radius:6px;background:#b8ead3;transform:rotate(-8deg)}.dots i:nth-child(2){background:#ffd1dc;transform:rotate(5deg)}.dots i:nth-child(3){background:#d9c4fa;transform:rotate(-3deg)}.empty p{font-size:11px;color:#b0b1bd}.empty button{font-size:11px;color:#9471bf;min-height:29px;border-color:#f0eaf7;background:#fcfaff;padding:5px 10px}.asset-list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding:2px}.asset-row{display:grid;grid-template-columns:43px minmax(0,1fr) 178px 26px;align-items:center;gap:10px;padding:11px 8px;border:1px solid #eef0f4;border-radius:12px}.asset-row.error{border-color:#f0c9d5;background:#fffafb}.thumb{width:41px;height:41px;border-radius:12px;background:#f5f6fa;display:grid;place-items:center;overflow:hidden;font-size:10px;color:#aaa}.thumb img{width:100%;height:100%;object-fit:contain}.asset-info{min-width:0}.file-name{font-size:11px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-meta{font-size:9px;color:#a1a4af;margin-top:4px;line-height:1.6;overflow-wrap:anywhere}.file-meta.bad{color:#c35b77}.asset-row select{max-width:100%;width:100%;font-size:10px;border-radius:8px;border:1px solid #e7e7ef;color:#6d6e80;padding:8px 5px;background:#fafaff;min-height:34px}.remove{width:26px;min-height:28px;padding:2px;border:none;background:none;color:#b5b5c0;font-size:18px}.remove:hover:not(:disabled){color:#cc6684;background:#fff1f6}.side{position:sticky;top:20px}.preview-card{padding:23px}.preview-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.preview-title strong{font-size:12px}.preview-title span{font-size:10px;color:#a8a7b5}.device{width:184px;max-width:100%;border:5px solid #24262c;border-radius:31px;background:black;margin:0 auto;overflow:hidden;box-shadow:0 12px 24px #33364720}.device canvas{width:100%;height:auto;display:block}.device-label{text-align:center;font-size:10px;color:#a4a6b1;margin:16px 0 21px}.summary{display:flex;align-items:center;justify-content:center;gap:26px;border-top:1px solid var(--line);padding:18px 0 17px}.summary div{text-align:center}.summary b{font-size:19px;letter-spacing:-.5px;color:#656577;display:block;line-height:1.3}.summary span{font-size:9px;color:#a3a2af}.primary{border:none;background:#9670ce;color:white;min-height:46px;width:100%;font-size:12px;border-radius:12px;box-shadow:0 5px 12px #9670ce20}.primary:hover:not(:disabled){background:#855cc2}.primary:disabled{background:#b8a3d8;opacity:.65}.export-hint{font-size:10px;color:#a3a2b1;line-height:1.8;margin:10px 3px 0;text-align:center}.cancel{display:none;width:100%;margin-top:9px;font-size:11px}.busy .cancel{display:flex}.busy .primary:before{content:"";width:13px;height:13px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.status{font-size:11px;line-height:1.8;overflow-wrap:anywhere;padding:0;margin:12px 0 0;color:#8a769f;min-height:0}.status:not(:empty){padding:10px 12px;background:#f8f4fd;border-radius:10px}.status.error{color:#b65372;background:#fff1f5}.result{margin-top:12px;padding:12px;background:#f0faf5;border-radius:12px;display:none}.result.visible{display:block}.result strong{font-size:11px;color:#588470}.result span{display:block;font-size:10px;color:#81a28f;overflow-wrap:anywhere;margin-top:4px}.result a{display:inline-block;font-size:11px;color:#638f78;margin-top:8px}.how{margin-top:20px;padding:20px 23px}.how h3{font-size:12px;margin:0 0 14px}.how ol{list-style:none;margin:0;padding:0;counter-reset:steps;display:flex;flex-direction:column;gap:12px}.how li{counter-increment:steps;font-size:10px;line-height:1.8;color:#9695a6;display:flex;gap:10px}.how li:before{content:counter(steps);display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border-radius:50%;background:#f2eef9;color:#a28abb;font-size:9px;margin-top:1px}.how em{font-style:normal;color:#69687d}.same-name{font-size:10px;line-height:1.8;margin:15px 0 0;padding-top:13px;border-top:1px solid #f0f1f5;color:#aaa2b5}footer{padding:32px 0 28px;font-size:10px;color:#b0aebc;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}footer details{max-width:700px}footer summary{cursor:pointer;list-style:none;text-align:right}footer pre{white-space:pre-wrap;font:10px/1.7 ui-monospace,monospace;color:#8e8c99;max-height:300px;overflow:auto;text-align:left}footer p{line-height:1.8}.hidden{display:none!important}
+@media(max-width:1000px){.container{width:calc(100% - 40px)}.workspace{grid-template-columns:minmax(0,1fr) 290px;gap:18px}.card-pad{padding:20px}.preview-card{padding:20px}.asset-row{grid-template-columns:37px minmax(0,1fr) 128px 22px;gap:7px}.thumb{width:35px;height:35px}.intro h1{font-size:30px}}
+@media(max-width:760px){.container{width:calc(100% - 32px)}header{height:80px}.brand strong{font-size:14px}.brand span{font-size:10px}.brand img{width:37px;height:37px}.local-badge{font-size:10px;padding:6px 9px}.intro{padding:17px 0 24px}.intro h1{font-size:27px;letter-spacing:-.6px}.intro p{font-size:12px}.workspace{grid-template-columns:1fr}.side{position:static}.preview-card{display:grid;grid-template-columns:165px 1fr;column-gap:20px;align-items:center}.preview-title{grid-column:1/-1;margin-bottom:18px}.device{grid-column:1;width:148px;border-width:4px;border-radius:26px;grid-row:2/7}.device-label{grid-column:1/-1;margin:16px 0 0;font-size:10px}.summary{grid-column:2;grid-row:2;border:0;padding:2px 0 12px;gap:22px}.primary,.export-hint,.cancel,.status,.result{grid-column:2}.primary{grid-row:3}.export-hint{grid-row:4;margin-top:8px}.cancel{grid-row:5}.status{grid-row:6}.result{grid-column:1/-1}.how ol{gap:8px}.how{margin-top:16px}.asset-list{max-height:430px}.asset-row{grid-template-columns:37px minmax(0,1fr) 135px 22px}.file-name{font-size:11px}footer{flex-direction:column;gap:12px}footer summary{text-align:left}}
+@media(max-width:420px){.container{width:calc(100% - 24px)}.local-badge{padding:5px 7px;font-size:9px}.card-pad{padding:17px}.intro h1{font-size:24px}.eyebrow{font-size:9px}.drop-zone{padding:24px 10px}.drop-zone p{font-size:10px}.asset-row{grid-template-columns:36px minmax(0,1fr) 22px;gap:8px}.asset-info{grid-column:2;grid-row:1}.thumb{grid-row:1/3}.asset-row select{grid-column:2;grid-row:2;min-height:31px}.remove{grid-column:3;grid-row:1/3}.preview-card{padding:17px;grid-template-columns:126px minmax(0,1fr);column-gap:14px}.device{width:126px;border-radius:23px}.summary{gap:23px}.summary b{font-size:18px}.primary{font-size:11px;padding:10px 8px}.export-hint{font-size:9px}.status{font-size:10px;padding:7px!important}.path-box{padding:10px}.path-text code{font-size:10px}.how{padding:18px}.section-title{margin-bottom:18px}.tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="brand"><img id="brand-logo" alt=""><div><strong>Cube 图标投递器</strong><span>LUA WATCHFACE MAKER</span></div></div><div class="local-badge">离线制作 · 素材留在本地</div></header>
+<main>
+<div class="intro"><div class="eyebrow">YOUR ICONS, YOUR BAND</div><h1>制作图标投递表盘</h1><p>导入一套图标，生成可安装的 Lua 表盘投递包。</p></div>
+<div class="workspace">
+<div class="left">
+<section class="card card-pad" aria-labelledby="basic-title"><div class="section-title"><h2 id="basic-title"><span class="step">1</span>图标包信息</h2><span class="tag">Cube · 系统图标</span></div>
+<div class="label-line"><label for="pack-name">图标包名称</label><span id="name-counter" class="counter">0 / 63 字节</span></div>
+<input id="pack-name" autocomplete="off" spellcheck="false" placeholder="例如：晴日图标" aria-describedby="name-error"><div id="name-error" class="name-error"></div>
+<div class="path-box"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3zM3 7V5h7l2 2" stroke-linejoin="round"/></svg><div class="path-text"><span>表盘投递到</span><code id="target-path">/data/cube/system-icons/icon/&lt;图标包名称&gt;/</code></div><button class="copy" id="copy-path" aria-label="复制投递路径" title="复制路径"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 5V4H4v12h1" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</section>
+<section class="card card-pad" aria-labelledby="assets-title"><div class="section-title"><h2 id="assets-title"><span class="step">2</span>添加图标素材</h2><span class="tag">PNG · SVG · GIF · BIN</span></div>
+<input type="file" id="files" class="hidden" multiple accept=".png,.svg,.gif,.bin"><input type="file" id="folder" class="hidden" multiple webkitdirectory>
+<div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="添加图标素材或拖入文件"><div class="add-symbol"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM15 4v5h4M12 12v5m-2.5-2.5h5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>把图标拖到这里</strong><p>支持多选文件，或选择一个图标目录</p><div class="drop-actions"><button id="choose-files" class="pick" type="button">选择文件</button><button id="choose-folder" type="button">选择文件夹</button></div></div>
+<p class="material-note">PNG、SVG 与 GIF 自动转为桌面图标；系统 UI 素材请使用保留原尺寸的原生 BIN。</p>
+<div class="list-heading"><strong>素材列表<span id="asset-count">0 项</span></strong><button id="clear" class="text-button" disabled>清空列表</button></div>
+<div id="empty" class="empty"><div class="dots"><i></i><i></i><i></i></div><p>还没有素材，先试试看也可以</p><button id="demo">填入示例素材</button></div><div id="asset-list" class="asset-list" aria-label="已添加的素材"></div>
+</section>
+</div>
+<aside class="side">
+<section class="card preview-card" id="export-card"><div class="preview-title"><strong>表盘预览</strong><span>Lua 投递表盘</span></div><div class="device"><canvas id="watch-preview" width="336" height="480" aria-label="图标投递表盘预览"></canvas></div><div class="device-label">小米手环 10 Pro · 固件 3.101.043</div><div class="summary"><div><b id="static-count">0</b><span>静态素材</span></div><div><b id="dynamic-count">0</b><span>动态图标</span></div></div>
+<button id="export" class="primary" disabled><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="export-label">生成 Lua 表盘 .bin</span></button><p id="export-hint" class="export-hint">填写名称并添加素材后即可生成</p><button id="cancel" class="cancel">取消制作</button><div id="status" class="status" role="status" aria-live="polite"></div><div id="result" class="result"><strong>表盘制作完成</strong><span id="result-name"></span><a id="download-again" href="#">再次下载</a></div>
+</section>
+<section class="card how"><h3>生成后，怎样投递？</h3><ol><li><span>将下载的 <em>.bin</em> 通过 AstroBox 等工具作为表盘安装。</span></li><li><span>在手环上打开该表盘，点击 <em>投递图标</em>，等待校验完成。</span></li><li><span>进入 <em>Cube → 系统图标 → 更换图标</em>，选择刚投递的图标包。</span></li></ol><p class="same-name">覆盖同名图标包前，先在 Cube 中选择“系统原图标”。</p></section>
+</aside>
+</div>
+</main>
+<footer><span>Cube 图标投递器制作 · 1.0.0</span><details><summary>许可与格式来源 ↗</summary><p>制作器与 Lua 脚本采用 AGPL-3.0-only；格式和原生接口参考 <a href="https://github.com/Chaos-Module/Cube" target="_blank" rel="noreferrer">Cube</a> 与 <a href="https://github.com/WenHuaYiYang/Chaos-Module" target="_blank" rel="noreferrer">Chaos-Module</a>。GIF 解析使用 gifuct-js 与 js-binary-schema-parser（MIT）。</p><pre id="third-party"></pre></details></footer>
+</div>
+<script>
+window.MAKER_DATA={"version":"1.0.0","lua":"-- SPDX-License-Identifier: AGPL-3.0-only\n-- Cube icon delivery. UI/file conventions adapted from Chaos b2dcd6b.\nlocal lvgl = require(\"lvgl\")\nlocal PACK_NAME = \"__PACK_NAME__\"\nlocal PACK_ID = \"__PACK_ID__\"\nlocal ROOT = \"/data/cube/system-icons/icon\"\nlocal FINAL = ROOT .. \"/\" .. PACK_NAME\nlocal STAGE = ROOT .. \"/.incoming-\" .. PACK_ID\nlocal BACKUP = ROOT .. \"/.previous-\" .. PACK_ID\nlocal base = SCRIPT_PATH or \"\"\nif base ~= \"\" and base:sub(-1) ~= \"/\" then base = base .. \"/\" end\nlocal RESOURCE = base .. \"pack.bin\"\nlocal CHUNK = 65536\nlocal job = { stage = 0, records = {}, seen = {} }\nlocal timer, status_label, progress_label, button_label\n\nlocal function short(s, limit)\n  local i, units = 1, 0\n  while i <= #s do\n    local b = s:byte(i)\n    local n = b < 128 and 1 or (b < 224 and 2 or (b < 240 and 3 or 4))\n    local w = b < 128 and 0.55 or 1\n    if units + w > limit then return s:sub(1, i - 1) .. \"…\" end\n    units, i = units + w, i + n\n  end\n  return s\nend\nlocal function set_status(text, color)\n  if status_label then status_label:set { text = short(tostring(text), 14), text_color = color or 0xEDEFF4 } end\nend\nlocal function progress(text)\n  if progress_label then progress_label:set { text = text } end\nend\nlocal function u32(s, at)\n  local a,b,c,d = s:byte(at, at + 3)\n  if not d then return nil end\n  return a + b * 256 + c * 65536 + d * 16777216\nend\nlocal function read_exact(f, n)\n  local parts, used = {}, 0\n  while used < n do\n    local data = f:read(n - used)\n    if type(data) ~= \"string\" or #data == 0 or #data > n - used then return nil end\n    parts[#parts + 1], used = data, used + #data\n  end\n  return table.concat(parts)\nend\nlocal function quote(s) return \"'\" .. s:gsub(\"'\", \"'\\\\''\") .. \"'\" end\nlocal function exists(path)\n  local ok, result = pcall(os.rename, path, path)\n  return ok and not not result\nend\nlocal function rename(a, b)\n  local ok, result = pcall(os.rename, a, b)\n  return ok and not not result\nend\nlocal function clean(path)\n  pcall(os.execute, \"rm -rf \" .. quote(path))\n  return not exists(path)\nend\nlocal function close_files()\n  for _, key in ipairs { \"src\", \"dst\", \"verify\" } do\n    if job[key] then pcall(function() job[key]:close() end) job[key] = nil end\n  end\nend\nlocal function finish(ok, text)\n  close_files()\n  job.stage = 0\n  if timer then timer:pause() end\n  set_status(text, ok and 0x8DE6BC or 0xFFA2B6)\n  progress(ok and \"进入 Cube 选择图标包\" or \"旧图标包不会被直接清空\")\n  if button_label then button_label:set { text = ok and \"重新投递\" or \"重试投递\" } end\nend\nlocal function valid_name()\n  return #PACK_NAME > 0 and #PACK_NAME <= 63 and PACK_NAME:sub(1,1) ~= \".\"\n    and not PACK_NAME:find(\"[/\\\\:]\") and not PACK_NAME:find(\"[%z\\1-\\31\\127]\")\n    and #PACK_ID == 12 and PACK_ID:match(\"^%d+$\")\nend\nlocal function step()\n  if job.stage == 1 then\n    if not valid_name() then finish(false, \"图标包名称无效\") return end\n    local f = io.open(RESOURCE, \"rb\")\n    if not f then finish(false, \"缺少图标数据\") return end\n    job.src = f\n    local length = f:seek(\"end\")\n    if not length or length < 8 or length > 16777215 or f:seek(\"set\", 0) ~= 0 then\n      finish(false, \"图标数据长度无效\") return\n    end\n    local head = read_exact(f, 8)\n    if not head or head:sub(1,4) ~= \"CIPK\" then finish(false, \"图标数据格式错误\") return end\n    local count = u32(head, 5)\n    if count < 1 or count > 256 then finish(false, \"图标文件数量无效\") return end\n    job.count, job.total, job.cursor, job.index = count, length, 8, 1\n    job.records, job.seen = {}, {}\n    job.stage = 2\n    set_status(\"检查图标数据\")\n    return\n  end\n  if job.stage == 2 then\n    if job.index > job.count then\n      if job.cursor ~= job.total then finish(false, \"图标数据存在多余内容\") return end\n      job.stage = 3\n      return\n    end\n    local f = job.src\n    if f:seek(\"set\", job.cursor) ~= job.cursor then finish(false, \"图标数据定位失败\") return end\n    local head = read_exact(f, 5)\n    if not head then finish(false, \"图标记录不完整\") return end\n    local size, n = u32(head, 1), head:byte(5)\n    if n < 1 or n > 64 then finish(false, \"图标文件名无效\") return end\n    local name = read_exact(f, n)\n    if not name or not name:match(\"^[A-Za-z0-9_]+%.bin$\") or job.seen[name] then\n      finish(false, \"图标文件名重复或无效\") return\n    end\n    local limit = name:match(\"_anim%.bin$\") and 1048576 or 524288\n    local offset = job.cursor + 5 + n\n    if size < 1 or size > limit or offset + size > job.total\n      or (name == \"animations.bin\" and size ~= 20) then\n      finish(false, \"图标文件长度无效\") return\n    end\n    job.records[job.index] = { name = name, size = size, offset = offset }\n    job.seen[name], job.cursor, job.index = true, offset + size, job.index + 1\n    progress(\"检查 \" .. (job.index - 1) .. \" / \" .. job.count)\n    return\n  end\n  if job.stage == 3 then\n    pcall(os.execute, \"mkdir -p \" .. quote(ROOT))\n    -- Recover an interrupted directory swap before starting another delivery.\n    if exists(BACKUP) then\n      if not exists(FINAL) then\n        if not rename(BACKUP, FINAL) then finish(false, \"恢复旧图标包失败\") return end\n      elseif not clean(BACKUP) then finish(false, \"清理旧备份失败\") return end\n    end\n    if not clean(STAGE) then finish(false, \"清理临时目录失败\") return end\n    pcall(os.execute, \"mkdir -p \" .. quote(STAGE))\n    if not exists(STAGE) then finish(false, \"无法创建图标目录\") return end\n    job.index, job.stage = 1, 4\n    set_status(\"开始投递\")\n    return\n  end\n  if job.stage == 4 then\n    if job.index > job.count then job.stage = 5 return end\n    local item = job.records[job.index]\n    if job.verify then\n      local n = math.min(CHUNK, item.size - job.done)\n      local expected, actual = read_exact(job.src, n), read_exact(job.verify, n)\n      if not expected or not actual or expected ~= actual then finish(false, \"文件回读校验失败\") return end\n      job.done = job.done + n\n      if job.done == item.size then\n        if job.verify:read(1) then finish(false, \"文件回读长度错误\") return end\n        local ok, result = pcall(function() return job.verify:close() end)\n        job.verify = nil\n        if not ok or not result then finish(false, \"文件关闭失败\") return end\n        progress(\"已校验 \" .. job.index .. \" / \" .. job.count)\n        job.index = job.index + 1\n      end\n      return\n    end\n    if not job.dst then\n      if job.src:seek(\"set\", item.offset) ~= item.offset then finish(false, \"图标数据定位失败\") return end\n      job.dst = io.open(STAGE .. \"/\" .. item.name, \"wb\")\n      if not job.dst then finish(false, \"无法写入图标文件\") return end\n      job.done = 0\n    end\n    local n = math.min(CHUNK, item.size - job.done)\n    local data = read_exact(job.src, n)\n    if not data then finish(false, \"图标数据读取失败\") return end\n    local ok, result = pcall(function() return job.dst:write(data) end)\n    if not ok or not result then finish(false, \"写入失败，检查剩余空间\") return end\n    job.done = job.done + n\n    set_status(\"投递 \" .. job.index .. \" / \" .. job.count)\n    if job.done == item.size then\n      local closed, result = pcall(function() return job.dst:close() end)\n      job.dst = nil\n      if not closed or not result then finish(false, \"文件写入未完成\") return end\n      job.verify = io.open(STAGE .. \"/\" .. item.name, \"rb\")\n      if not job.verify or job.src:seek(\"set\", item.offset) ~= item.offset then\n        finish(false, \"无法回读图标文件\") return\n      end\n      job.done = 0\n    end\n    return\n  end\n  if job.stage == 5 then\n    local moved = false\n    if exists(FINAL) then\n      if not rename(FINAL, BACKUP) then finish(false, \"无法替换同名图标包\") return end\n      moved = true\n    end\n    if not rename(STAGE, FINAL) then\n      if moved then rename(BACKUP, FINAL) end\n      finish(false, \"提交失败，请再次投递恢复\") return\n    end\n    if moved then clean(BACKUP) end\n    finish(true, \"已投递 \" .. job.count .. \" 个文件\")\n  end\nend\nlocal function start()\n  if job.stage ~= 0 then return end\n  if not timer then\n    timer = lvgl.Timer {\n      period = 200, repeat_count = -1, paused = true,\n      cb = function(t)\n        local ok, message = pcall(step)\n        if not ok then finish(false, \"投递中断，请重试\") return end\n        if job.stage ~= 0 then t:ready() end\n      end,\n    }\n    if not timer then set_status(\"无法启动投递\", 0xFFA2B6) return end\n  end\n  close_files()\n  job.stage, job.records, job.seen = 1, {}, {}\n  button_label:set { text = \"正在投递\" }\n  set_status(\"准备投递\")\n  progress(\"请等待文件写入与校验\")\n  timer:resume()\nend\n\nlocal W, H = lvgl.HOR_RES(), lvgl.VER_RES()\nlocal root = lvgl.Object(nil, {w=W,h=H,bg_color=0x000000,bg_opa=lvgl.OPA(100),border_width=0,outline_width=0,pad_all=0})\nroot:clear_flag(lvgl.FLAG.SCROLLABLE)\nroot:add_flag(lvgl.FLAG.CLICKABLE)\nroot:add_flag(lvgl.FLAG.EVENT_BUBBLE)\nlocal function label(parent,text,size,color,y)\n  return lvgl.Label(parent,{text=text,text_color=color,text_font=lvgl.Font(\"MiSans-Regular\",size),align={type=lvgl.ALIGN.CENTER,x_ofs=0,y_ofs=y}})\nend\nlabel(root,\"图标投递\",34,0xFFFFFF,-175)\nlabel(root,short(PACK_NAME,10),26,0xC7B4F4,-130)\nlocal card = lvgl.Object(root,{w=W-32,h=130,bg_color=0x17191E,bg_opa=lvgl.OPA(100),border_width=1,border_color=0x292C34,radius=24,pad_all=0,align={type=lvgl.ALIGN.CENTER,x_ofs=0,y_ofs=-20}})\ncard:clear_flag(lvgl.FLAG.SCROLLABLE)\ncard:add_flag(lvgl.FLAG.EVENT_BUBBLE)\nstatus_label = label(card,\"准备就绪\",22,0xFFFFFF,-15)\nprogress_label = label(card,\"等待开始投递\",18,0xA4A9B5,22)\nlocal button = lvgl.Object(root,{w=W-32,h=64,bg_color=0xA9EBCD,bg_opa=lvgl.OPA(100),border_width=0,radius=24,pad_all=0,align={type=lvgl.ALIGN.CENTER,x_ofs=0,y_ofs=110}})\nbutton:clear_flag(lvgl.FLAG.SCROLLABLE)\nbutton:add_flag(lvgl.FLAG.CLICKABLE)\nbutton:add_flag(lvgl.FLAG.EVENT_BUBBLE)\nbutton_label = label(button,\"投递图标\",24,0x183C30,0)\nbutton:onClicked(function() local ok = pcall(start) if not ok then finish(false,\"无法启动投递\") end end)\nlabel(root,\"投递后进入 Cube 选择图标包\",18,0xADB2BD,165)\nlabel(root,\"覆盖同名包前先恢复系统图标\",17,0x777E8D,193)\n","stems":["activities","aivs","alarm","alipay","breath","calendar","camera","card","chronograph","compass","dealt","findphone","flashlight","heartrate","innovation_research","interconnect","mijia","music","mute","oxygen","perpetual_calendar","pressure","recorder","settings","share","sleep","sports","sports_course","sports_record","sports_status","timer","todo","tomato_clock","vitality","weather","womenhealth","worldclock","wxpay"],"systemStems":["cal_background","card_access_card_01","card_access_card_02","card_access_card_03","card_access_card_04","card_access_card_sdoor","card_access_card_work","card_bank_card_mastercard","card_bank_card_visa","card_car_card_biyadi","card_car_card_brnd","card_car_card_fangchengbao","card_car_card_lot1","card_car_card_tengshi","card_car_card_xia1","card_car_card_yangwang","card_car_card_yu7","card_ecc","card_ecc_student","card_jiangsu_transit_card_jiangsuchangzhou","card_jiangsu_transit_card_jiangsuhuaian","card_jiangsu_transit_card_jiangsuhuaihai","card_jiangsu_transit_card_jiangsujinling","card_jiangsu_transit_card_jiangsukunshan","card_jiangsu_transit_card_jiangsulianyungang","card_jiangsu_transit_card_jiangsunantong","card_jiangsu_transit_card_jiangsusuqian","card_jiangsu_transit_card_jiangsusuzhou","card_jiangsu_transit_card_jiangsutaizhou","card_jiangsu_transit_card_jiangsuwuxi","card_jiangsu_transit_card_jiangsuyancheng","card_jiangsu_transit_card_jiangsuyangzhou","card_jiangsu_transit_card_jiangsuzhenjiang","card_lingnan_transit_card_lingnanchaozhou","card_lingnan_transit_card_lingnanguangfo","card_lingnan_transit_card_lingnanheyuanyu","card_lingnan_transit_card_lingnanhonghai","card_lingnan_transit_card_lingnanlingyun","card_lingnan_transit_card_lingnanmaocheng","card_lingnan_transit_card_lingnanmojiang","card_lingnan_transit_card_lingnanrongjiang","card_lingnan_transit_card_lingnanshaozhou","card_lingnan_transit_card_lingnanwuyi","card_lingnan_transit_card_lingnanyangcheng","card_lingnan_transit_card_lingnanzhaoqing","card_transit_card_beijing","card_transit_card_chongqing","card_transit_card_dalian","card_transit_card_ganzhou","card_transit_card_guangxi","card_transit_card_haerbin","card_transit_card_hainan","card_transit_card_hangzhou","card_transit_card_hefei","card_transit_card_hongcheng","card_transit_card_hongshan","card_transit_card_jilin","card_transit_card_jinhua","card_transit_card_kunming","card_transit_card_lanzhou","card_transit_card_ningbo","card_transit_card_qingdao","card_transit_card_quancheng","card_transit_card_rongcheng","card_transit_card_shanghai","card_transit_card_shaoxing","card_transit_card_shengjing","card_transit_card_shenzhen","card_transit_card_taizhou","card_transit_card_tianfu","card_transit_card_tianjin","card_transit_card_tuocheng","card_transit_card_wuhan","card_transit_card_xiamen","card_transit_card_xian","card_transit_card_xiaoxiang","card_transit_card_xizang","card_transit_card_yanzhao","card_transit_card_yinchuan","card_transit_card_zhengzhou","card_transit_card_zhuhai","card_widget22","card_widget_card_bg","ctrl_alarm","ctrl_battery","ctrl_bright","ctrl_disturb","ctrl_dnd","ctrl_findphone","ctrl_flashlight","ctrl_game","ctrl_phone_conn","ctrl_phone_disconn","ctrl_raise","ctrl_setting","set_battery","set_desktop","set_display","set_disturb","set_hr","set_motion","set_mydevice","set_notify","set_preference","set_safe","set_wrist"],"allowed":["activities","aivs","alarm","alipay","breath","calendar","camera","card","chronograph","compass","dealt","findphone","flashlight","heartrate","innovation_research","interconnect","mijia","music","mute","oxygen","perpetual_calendar","pressure","recorder","settings","share","sleep","sports","sports_course","sports_record","sports_status","timer","todo","tomato_clock","vitality","weather","womenhealth","worldclock","wxpay","cal_background","card_access_card_01","card_access_card_02","card_access_card_03","card_access_card_04","card_access_card_sdoor","card_access_card_work","card_bank_card_mastercard","card_bank_card_visa","card_car_card_biyadi","card_car_card_brnd","card_car_card_fangchengbao","card_car_card_lot1","card_car_card_tengshi","card_car_card_xia1","card_car_card_yangwang","card_car_card_yu7","card_ecc","card_ecc_student","card_jiangsu_transit_card_jiangsuchangzhou","card_jiangsu_transit_card_jiangsuhuaian","card_jiangsu_transit_card_jiangsuhuaihai","card_jiangsu_transit_card_jiangsujinling","card_jiangsu_transit_card_jiangsukunshan","card_jiangsu_transit_card_jiangsulianyungang","card_jiangsu_transit_card_jiangsunantong","card_jiangsu_transit_card_jiangsusuqian","card_jiangsu_transit_card_jiangsusuzhou","card_jiangsu_transit_card_jiangsutaizhou","card_jiangsu_transit_card_jiangsuwuxi","card_jiangsu_transit_card_jiangsuyancheng","card_jiangsu_transit_card_jiangsuyangzhou","card_jiangsu_transit_card_jiangsuzhenjiang","card_lingnan_transit_card_lingnanchaozhou","card_lingnan_transit_card_lingnanguangfo","card_lingnan_transit_card_lingnanheyuanyu","card_lingnan_transit_card_lingnanhonghai","card_lingnan_transit_card_lingnanlingyun","card_lingnan_transit_card_lingnanmaocheng","card_lingnan_transit_card_lingnanmojiang","card_lingnan_transit_card_lingnanrongjiang","card_lingnan_transit_card_lingnanshaozhou","card_lingnan_transit_card_lingnanwuyi","card_lingnan_transit_card_lingnanyangcheng","card_lingnan_transit_card_lingnanzhaoqing","card_transit_card_beijing","card_transit_card_chongqing","card_transit_card_dalian","card_transit_card_ganzhou","card_transit_card_guangxi","card_transit_card_haerbin","card_transit_card_hainan","card_transit_card_hangzhou","card_transit_card_hefei","card_transit_card_hongcheng","card_transit_card_hongshan","card_transit_card_jilin","card_transit_card_jinhua","card_transit_card_kunming","card_transit_card_lanzhou","card_transit_card_ningbo","card_transit_card_qingdao","card_transit_card_quancheng","card_transit_card_rongcheng","card_transit_card_shanghai","card_transit_card_shaoxing","card_transit_card_shengjing","card_transit_card_shenzhen","card_transit_card_taizhou","card_transit_card_tianfu","card_transit_card_tianjin","card_transit_card_tuocheng","card_transit_card_wuhan","card_transit_card_xiamen","card_transit_card_xian","card_transit_card_xiaoxiang","card_transit_card_xizang","card_transit_card_yanzhao","card_transit_card_yinchuan","card_transit_card_zhengzhou","card_transit_card_zhuhai","card_widget22","card_widget_card_bg","ctrl_alarm","ctrl_battery","ctrl_bright","ctrl_disturb","ctrl_dnd","ctrl_findphone","ctrl_flashlight","ctrl_game","ctrl_phone_conn","ctrl_phone_disconn","ctrl_raise","ctrl_setting","set_battery","set_desktop","set_display","set_disturb","set_hr","set_motion","set_mydevice","set_notify","set_preference","set_safe","set_wrist"],"labels":{"activities":"活动记录","aivs":"小爱同学","alarm":"闹钟","alipay":"支付宝","breath":"呼吸训练","calendar":"日程","camera":"遥控拍照","card":"卡包","chronograph":"秒表","compass":"指南针","findphone":"查找手机","flashlight":"手电筒","heartrate":"心率","innovation_research":"创新研究","interconnect":"互联互通","mijia":"米家","music":"音乐","mute":"静音","oxygen":"血氧","perpetual_calendar":"日历","pressure":"压力","recorder":"录音","settings":"设置","share":"分享","sleep":"睡眠","sports":"运动","sports_course":"运动课程","sports_record":"运动记录","sports_status":"运动状态","timer":"倒计时","todo":"待办","tomato_clock":"番茄钟","vitality":"活力","weather":"天气","womenhealth":"女性健康","worldclock":"世界时钟","wxpay":"微信支付","ctrl_flashlight":"控制中心 · 手电筒","ctrl_setting":"控制中心 · 设置","ctrl_battery":"控制中心 · 电池","ctrl_bright":"控制中心 · 亮度","ctrl_alarm":"控制中心 · 闹钟","ctrl_findphone":"控制中心 · 查找手机","ctrl_disturb":"控制中心 · 勿扰","ctrl_raise":"控制中心 · 抬腕亮屏","ctrl_game":"控制中心 · 游戏","ctrl_dnd":"控制中心 · 勿扰动画"},"logo":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHRpdGxlPuezu+e7n+WbvuaghyDCtyDml7bpkp/jgIHlpKnmsJTjgIHlv4PnjofkuI7orr7nva48L3RpdGxlPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjY0IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+CiAgPGNpcmNsZSBjeD0iNDIiIGN5PSI0MiIgcj0iMjEiIGZpbGw9IiNhYWYwZDAiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9IjQyIiByPSIyMSIgZmlsbD0iI2ZmZTRhMCIvPgogIDxjaXJjbGUgY3g9IjQyIiBjeT0iODYiIHI9IjIxIiBmaWxsPSIjZmZjMGQyIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI4NiIgcj0iMjEiIGZpbGw9IiNkZGM3ZmYiLz4KICA8IS0tIE5hdGl2ZSBhcHAgc3ltYm9scyByZW1haW4gbGVnaWJsZSBhdCB0aGUgYWN0dWFsIDkwcHggc2l6ZS4gLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTk5ZDc2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGNpcmNsZSBjeD0iNDIiIGN5PSI0MiIgcj0iMTMiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICA8cGF0aCBkPSJNNDIgMzJ2MTBsNyA0IiBzdHJva2Utd2lkdGg9IjIuNyIvPgogICAgPHBhdGggZD0iTTQyIDI5djJNNTUgNDJoLTJNNDIgNTV2LTJNMjkgNDJoMiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNDIiIGN5PSI0MiIgcj0iMS43IiBmaWxsPSIjMTk5ZDc2Ii8+CiAgPGcgc3Ryb2tlPSIjZWZhZDJjIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxjaXJjbGUgY3g9IjgxIiBjeT0iMzYiIHI9IjYiIGZpbGw9IiNlZmFkMmMiIHN0cm9rZT0ibm9uZSIvPgogICAgPHBhdGggZD0iTTgxIDI2di0ybS03IDUtMS40LTEuNG0tMSA4LjRoLTJtNC40IDctMS40IDEuNG0xNy44LTE0LjgtMS40IDEuNCIvPgogIDwvZz4KICA8cGF0aCBkPSJNNzcgNTNhNyA3IDAgMCAxLTEtMTMuOUE5LjUgOS41IDAgMCAxIDk0LjIgMzkgNyA3IDAgMCAxIDk3IDUzWiIgZmlsbD0iI2ZmZmZmZiIvPgogIDxwYXRoIGQ9Ik00MiA5OCAzMC43IDg3LjNDMjIuMiA3OS4zIDMzLjMgNjkuMiA0MiA3Ny40YzguNy04LjIgMTkuOCAxLjkgMTEuMyA5LjlaIiBmaWxsPSIjZWQ1NDgyIi8+CiAgPHBhdGggZD0iTTI5LjUgODUuM2g3bDMuMi01LjggNC41IDEyIDMuMS02LjJoNy4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NiA4NikiIGZpbGw9IiM5ODYzZGYiPgogICAgPGNpcmNsZSByPSIxMC42Ii8+CiAgICA8cmVjdCB4PSItMi42IiB5PSItMTQuNSIgd2lkdGg9IjUuMiIgaGVpZ2h0PSI3IiByeD0iMS4yIiB0cmFuc2Zvcm09InJvdGF0ZSgwKSIvPgogICAgPHJlY3QgeD0iLTIuNiIgeT0iLTE0LjUiIHdpZHRoPSI1LjIiIGhlaWdodD0iNyIgcng9IjEuMiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUpIi8+CiAgICA8cmVjdCB4PSItMi42IiB5PSItMTQuNSIgd2lkdGg9IjUuMiIgaGVpZ2h0PSI3IiByeD0iMS4yIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz4KICAgIDxyZWN0IHg9Ii0yLjYiIHk9Ii0xNC41IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjciIHJ4PSIxLjIiIHRyYW5zZm9ybT0icm90YXRlKDEzNSkiLz4KICAgIDxyZWN0IHg9Ii0yLjYiIHk9Ii0xNC41IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjciIHJ4PSIxLjIiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz4KICAgIDxyZWN0IHg9Ii0yLjYiIHk9Ii0xNC41IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjciIHJ4PSIxLjIiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiLz4KICAgIDxyZWN0IHg9Ii0yLjYiIHk9Ii0xNC41IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjciIHJ4PSIxLjIiIHRyYW5zZm9ybT0icm90YXRlKDI3MCkiLz4KICAgIDxyZWN0IHg9Ii0yLjYiIHk9Ii0xNC41IiB3aWR0aD0iNS4yIiBoZWlnaHQ9IjciIHJ4PSIxLjIiIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiLz4KICAgIDxjaXJjbGUgcj0iNC40IiBmaWxsPSIjZGRjN2ZmIi8+CiAgPC9nPgogIDxwYXRoIGQ9Im02NCA1OCAxLjUgNC41TDcwIDY0bC00LjUgMS41TDY0IDcwbC0xLjUtNC41TDU4IDY0bDQuNS0xLjVaIiBmaWxsPSIjYmE5YWVlIi8+Cjwvc3ZnPgo=","licenses":"gifuct-js\nThe MIT License (MIT)\n\nCopyright (c) 2015 Matt Way\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\n\njs-binary-schema-parser\nThe MIT License (MIT)\n\nCopyright (c) 2015 Matt Way\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n"};
+</script>
+<script>
+"use strict";var GIFLib=(()=>{var _=(n,e)=>()=>(e||n((e={exports:{}}).exports,e),e.exports);var D=_(y=>{"use strict";Object.defineProperty(y,"__esModule",{value:!0});y.loop=y.conditional=y.parse=void 0;var J=function n(e,r){var t=arguments.length>2&&arguments[2]!==void 0?arguments[2]:{},a=arguments.length>3&&arguments[3]!==void 0?arguments[3]:t;if(Array.isArray(r))r.forEach(function(s){return n(e,s,t,a)});else if(typeof r=="function")r(e,t,a,n);else{var i=Object.keys(r)[0];Array.isArray(r[i])?(a[i]={},n(e,r[i],t,a[i])):a[i]=r[i](e,t,a,n)}return t};y.parse=J;var L=function(e,r){return function(t,a,i,s){r(t,a,i)&&s(t,e,a,i)}};y.conditional=L;var N=function(e,r){return function(t,a,i,s){for(var d=[],u=t.pos;r(t,a,i);){var l={};if(s(t,e,a,l),t.pos===u)break;u=t.pos,d.push(l)}return d}};y.loop=N});var G=_(f=>{"use strict";Object.defineProperty(f,"__esModule",{value:!0});f.readBits=f.readArray=f.readUnsigned=f.readString=f.peekBytes=f.readBytes=f.peekByte=f.readByte=f.buildStream=void 0;var Q=function(e){return{data:e,pos:0}};f.buildStream=Q;var E=function(){return function(e){return e.data[e.pos++]}};f.readByte=E;var V=function(){var e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:0;return function(r){return r.data[r.pos+e]}};f.peekByte=V;var C=function(e){return function(r){return r.data.subarray(r.pos,r.pos+=e)}};f.readBytes=C;var W=function(e){return function(r){return r.data.subarray(r.pos,r.pos+e)}};f.peekBytes=W;var Y=function(e){return function(r){return Array.from(C(e)(r)).map(function(t){return String.fromCharCode(t)}).join("")}};f.readString=Y;var $=function(e){return function(r){var t=C(2)(r);return e?(t[1]<<8)+t[0]:(t[0]<<8)+t[1]}};f.readUnsigned=$;var ee=function(e,r){return function(t,a,i){for(var s=typeof r=="function"?r(t,a,i):r,d=C(e),u=new Array(s),l=0;l<s;l++)u[l]=d(t);return u}};f.readArray=ee;var re=function(e,r,t){for(var a=0,i=0;i<t;i++)a+=e[r+i]&&Math.pow(2,t-i-1);return a},te=function(e){return function(r){for(var t=E()(r),a=new Array(8),i=0;i<8;i++)a[7-i]=!!(t&1<<i);return Object.keys(e).reduce(function(s,d){var u=e[d];return u.length?s[d]=re(a,u.index,u.length):s[d]=a[u.index],s},{})}};f.readBits=te});var R=_(M=>{"use strict";Object.defineProperty(M,"__esModule",{value:!0});M.default=void 0;var x=D(),o=G(),I={blocks:function(e){for(var r=0,t=[],a=e.data.length,i=0,s=(0,o.readByte)()(e);s!==r&&s;s=(0,o.readByte)()(e)){if(e.pos+s>=a){var d=a-e.pos;t.push((0,o.readBytes)(d)(e)),i+=d;break}t.push((0,o.readBytes)(s)(e)),i+=s}for(var u=new Uint8Array(i),l=0,p=0;p<t.length;p++)u.set(t[p],l),l+=t[p].length;return u}},ne=(0,x.conditional)({gce:[{codes:(0,o.readBytes)(2)},{byteSize:(0,o.readByte)()},{extras:(0,o.readBits)({future:{index:0,length:3},disposal:{index:3,length:3},userInput:{index:6},transparentColorGiven:{index:7}})},{delay:(0,o.readUnsigned)(!0)},{transparentColorIndex:(0,o.readByte)()},{terminator:(0,o.readByte)()}]},function(n){var e=(0,o.peekBytes)(2)(n);return e[0]===33&&e[1]===249}),ae=(0,x.conditional)({image:[{code:(0,o.readByte)()},{descriptor:[{left:(0,o.readUnsigned)(!0)},{top:(0,o.readUnsigned)(!0)},{width:(0,o.readUnsigned)(!0)},{height:(0,o.readUnsigned)(!0)},{lct:(0,o.readBits)({exists:{index:0},interlaced:{index:1},sort:{index:2},future:{index:3,length:2},size:{index:5,length:3}})}]},(0,x.conditional)({lct:(0,o.readArray)(3,function(n,e,r){return Math.pow(2,r.descriptor.lct.size+1)})},function(n,e,r){return r.descriptor.lct.exists}),{data:[{minCodeSize:(0,o.readByte)()},I]}]},function(n){return(0,o.peekByte)()(n)===44}),ie=(0,x.conditional)({text:[{codes:(0,o.readBytes)(2)},{blockSize:(0,o.readByte)()},{preData:function(e,r,t){return(0,o.readBytes)(t.text.blockSize)(e)}},I]},function(n){var e=(0,o.peekBytes)(2)(n);return e[0]===33&&e[1]===1}),oe=(0,x.conditional)({application:[{codes:(0,o.readBytes)(2)},{blockSize:(0,o.readByte)()},{id:function(e,r,t){return(0,o.readString)(t.blockSize)(e)}},I]},function(n){var e=(0,o.peekBytes)(2)(n);return e[0]===33&&e[1]===255}),de=(0,x.conditional)({comment:[{codes:(0,o.readBytes)(2)},I]},function(n){var e=(0,o.peekBytes)(2)(n);return e[0]===33&&e[1]===254}),se=[{header:[{signature:(0,o.readString)(3)},{version:(0,o.readString)(3)}]},{lsd:[{width:(0,o.readUnsigned)(!0)},{height:(0,o.readUnsigned)(!0)},{gct:(0,o.readBits)({exists:{index:0},resolution:{index:1,length:3},sort:{index:4},size:{index:5,length:3}})},{backgroundColorIndex:(0,o.readByte)()},{pixelAspectRatio:(0,o.readByte)()}]},(0,x.conditional)({gct:(0,o.readArray)(3,function(n,e){return Math.pow(2,e.lsd.gct.size+1)})},function(n,e){return e.lsd.gct.exists}),{frames:(0,x.loop)([ne,oe,de,ae,ie],function(n){var e=(0,o.peekByte)()(n);return e===33||e===44})}],ue=se;M.default=ue});var K=_(F=>{"use strict";Object.defineProperty(F,"__esModule",{value:!0});F.deinterlace=void 0;var ce=function(e,r){for(var t=new Array(e.length),a=e.length/r,i=function(A,v){var c=e.slice(v*r,(v+1)*r);t.splice.apply(t,[A*r,r].concat(c))},s=[0,4,2,1],d=[8,8,4,2],u=0,l=0;l<4;l++)for(var p=s[l];p<a;p+=d[l])i(p,u),u++;return t};F.deinterlace=ce});var X=_(q=>{"use strict";Object.defineProperty(q,"__esModule",{value:!0});q.lzw=void 0;var le=function(e,r,t){var a=4096,i=-1,s=t,d,u,l,p,j,A,v,m,c,h,w,z,b,g,U,P,T=new Array(t),O=new Array(a),S=new Array(a),k=new Array(a+1);for(z=e,u=1<<z,j=u+1,d=u+2,v=i,p=z+1,l=(1<<p)-1,c=0;c<u;c++)O[c]=0,S[c]=c;var w,m,H,b,g,P,U;for(w=m=H=b=g=P=U=0,h=0;h<s;){if(g===0){if(m<p){w+=r[U]<<m,m+=8,U++;continue}if(c=w&l,w>>=p,m-=p,c>d||c==j)break;if(c==u){p=z+1,l=(1<<p)-1,d=u+2,v=i;continue}if(v==i){k[g++]=S[c],v=c,b=c;continue}for(A=c,c==d&&(k[g++]=b,c=v);c>u;)k[g++]=S[c],c=O[c];b=S[c]&255,k[g++]=b,d<a&&(O[d]=v,S[d]=b,d++,(d&l)===0&&d<a&&(p++,l+=d)),v=A}g--,T[P++]=k[g],h++}for(h=P;h<s;h++)T[h]=0;return T};q.lzw=le});var me=_(B=>{Object.defineProperty(B,"__esModule",{value:!0});B.decompressFrames=B.decompressFrame=B.parseGIF=void 0;var fe=xe(R()),pe=D(),ve=G(),ge=K(),ye=X();function xe(n){return n&&n.__esModule?n:{default:n}}var Be=function(e){var r=new Uint8Array(e);return(0,pe.parse)((0,ve.buildStream)(r),fe.default)};B.parseGIF=Be;var he=function(e){for(var r=e.pixels.length,t=new Uint8ClampedArray(r*4),a=0;a<r;a++){var i=a*4,s=e.pixels[a],d=e.colorTable[s]||[0,0,0];t[i]=d[0],t[i+1]=d[1],t[i+2]=d[2],t[i+3]=s!==e.transparentIndex?255:0}return t},Z=function(e,r,t){if(!e.image){console.warn("gif frame does not have associated image.");return}var a=e.image,i=a.descriptor.width*a.descriptor.height,s=(0,ye.lzw)(a.data.minCodeSize,a.data.blocks,i);a.descriptor.lct.interlaced&&(s=(0,ge.deinterlace)(s,a.descriptor.width));var d={pixels:s,dims:{top:e.image.descriptor.top,left:e.image.descriptor.left,width:e.image.descriptor.width,height:e.image.descriptor.height}};return a.descriptor.lct&&a.descriptor.lct.exists?d.colorTable=a.lct:d.colorTable=r,e.gce&&(d.delay=(e.gce.delay||10)*10,d.disposalType=e.gce.extras.disposal,e.gce.extras.transparentColorGiven&&(d.transparentIndex=e.gce.transparentColorIndex)),t&&(d.patch=he(d)),d};B.decompressFrame=Z;var be=function(e,r){return e.frames.filter(function(t){return t.image}).map(function(t){return Z(t,e.gct,r)})};B.decompressFrames=be});return me();})();
+
+</script>
+<script>
+/* SPDX-License-Identifier: AGPL-3.0-only */
+(() => {
+  'use strict';
+  const encoder = new TextEncoder();
+  const utf8 = value => encoder.encode(value);
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const view = b => new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const concat = parts => { const out = new Uint8Array(parts.reduce((n,p)=>n+p.length,0)); let at=0; for(const p of parts){out.set(p,at);at+=p.length;} return out; };
+  const ascii = b => String.fromCharCode(...b);
+  const magic = (b,s) => b.length>=s.length && s.split('').every((c,i)=>b[i]===c.charCodeAt(0));
+  const u32 = n => {const b=new Uint8Array(4);view(b).setUint32(0,n>>>0,true);return b;};
+  function validName(name) {
+    assert(typeof name==='string' && name.trim().length>0 && utf8(name).length<=63,'图标包名称需为 1–63 个 UTF-8 字节');
+    assert(!name.startsWith('.') && !/[\x00-\x1f\x7f/\\:]/u.test(name) && !/[\uD800-\uDFFF]/u.test(name),'名称不能以点开头，或包含斜杠、反斜杠、冒号及控制字符');
+    return name;
+  }
+  function clipUTF8(text,limit) {let out='';for(const c of text){if(utf8(out+c).length>limit)break;out+=c;}return out;}
+  // SHA-256 fallback also works when a local HTML file has no Web Crypto.
+  const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  function sha256Fallback(bytes) {
+    const size=Math.ceil((bytes.length+9)/64)*64,padded=new Uint8Array(size),d=view(padded);padded.set(bytes);padded[bytes.length]=128;
+    d.setUint32(size-8,Math.floor(bytes.length/0x20000000),false);d.setUint32(size-4,(bytes.length*8)>>>0,false);
+    const h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),w=new Uint32Array(64);
+    for(let at=0;at<size;at+=64){
+      for(let i=0;i<16;i++)w[i]=d.getUint32(at+i*4,false);
+      for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(rotr(a,7)^rotr(a,18)^(a>>>3))+w[i-7]+(rotr(b,17)^rotr(b,19)^(b>>>10)))>>>0;}
+      let [a,b,c,e0,e,f,g,h0]=h;
+      for(let i=0;i<64;i++){const t1=(h0+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h0=g;g=f;f=e;e=(e0+t1)>>>0;e0=c;c=b;b=a;a=(t1+t2)>>>0;}
+      [a,b,c,e0,e,f,g,h0].forEach((n,i)=>h[i]=(h[i]+n)>>>0);
+    }
+    const out=new Uint8Array(32);h.forEach((n,i)=>view(out).setUint32(i*4,n,false));return out;
+  }
+  async function sha256(bytes) {return globalThis.crypto?.subtle ? new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)) : sha256Fallback(bytes);}
+  function validateStatic(bytes,animated=false) {
+    assert(bytes.length>12 && bytes.length<=524288 && bytes[0]===0x19,'原生静态 BIN 格式或大小无效（上限 512 KiB）');
+    const d=view(bytes),w=d.getUint16(4,true),h=d.getUint16(6,true),stride=d.getUint32(8,true),cf=bytes[1];
+    assert(w>=1&&w<=512&&h>=1&&h<=512,'原生图片尺寸需在 1–512 像素范围内');
+    assert(!animated||(w===96&&h===96),'动态图标的静态封面必须为 96×96');
+    if([10,15,16].includes(cf)){const row=w*({10:1,15:3,16:4}[cf]);assert(stride>=row&&stride<=row+64&&bytes.length===12+(cf===10?1024:0)+stride*h,'原生图片像素长度或 stride 不匹配');}
+    return {width:w,height:h,format:cf,stride};
+  }
+  function unpackBits(bytes,length=9216) {
+    const out=new Uint8Array(length);let at=0,n=0;
+    while(at<bytes.length){const tag=bytes[at++],count=(tag&127)+1;assert(n+count<=length,'动画解码越界');
+      if(tag&128){assert(at<bytes.length,'动画压缩数据不完整');out.fill(bytes[at++],n,n+count);}
+      else{assert(at+count<=bytes.length,'动画压缩数据不完整');out.set(bytes.subarray(at,at+count),n);at+=count;}n+=count;
+    }assert(n===length,'动画帧像素数量不正确');return out;
+  }
+  function packBits(bytes) {
+    const out=[];let at=0;
+    while(at<bytes.length){let run=1;while(run<128&&at+run<bytes.length&&bytes[at+run]===bytes[at])run++;
+      if(run>=3){out.push(128|(run-1),bytes[at]);at+=run;continue;}
+      const start=at;at+=run;
+      while(at<bytes.length&&at-start<128){if(at+2<bytes.length&&bytes[at]===bytes[at+1]&&bytes[at]===bytes[at+2])break;at++;}
+      out.push(at-start-1);for(let i=start;i<at;i++)out.push(bytes[i]);
+    }return new Uint8Array(out);
+  }
+  function validateAnimation(bytes) {
+    assert(bytes.length>=1084&&bytes.length<=1048576&&magic(bytes,'DGF1'),'DGF1 动画格式无效或超过 1 MiB');
+    const d=view(bytes),n=d.getUint16(8,true),table=d.getUint32(20,true),payload=d.getUint32(24,true);
+    assert(d.getUint16(4,true)===96&&d.getUint16(6,true)===96&&d.getUint16(10,true)===0&&n>=1&&n<=256,'动画需为 96×96、1–256 帧');
+    assert(table===1084&&payload===1084+n*12&&payload<=bytes.length,'动画帧表偏移错误');
+    let end=payload,total=0;const records=[];
+    for(let i=0;i<n;i++){const at=table+i*12,delay=d.getUint32(at,true),offset=d.getUint32(at+4,true),size=d.getUint32(at+8,true);
+      assert(delay>=1&&delay<=60000&&offset===end&&size>=1&&size<=18432&&offset+size<=bytes.length,'动画帧时长或长度无效');
+      unpackBits(bytes.subarray(offset,offset+size));records.push({delay,offset,size});total+=delay;end+=size;
+    }assert(end===bytes.length&&total===d.getUint32(12,true),'动画总时长或尾部长度不匹配');
+    return {frames:n,cycle:total,plays:d.getUint32(16,true),records};
+  }
+  function animationIndex(stems) {
+    const out=new Uint8Array(20),d=view(out);out.set(utf8('CIA1'));[96,96,38,0].forEach((n,i)=>d.setUint16(4+i*2,n,true));
+    let low=0,high=0;for(const stem of stems){const bit=MAKER_DATA.stems.indexOf(stem);assert(bit>=0,'系统 UI 素材不支持动画');if(bit<32)low|=1<<bit;else high|=1<<(bit-32);}
+    d.setUint32(12,low>>>0,true);d.setUint32(16,high>>>0,true);return out;
+  }
+  function validateIndex(b) {assert(b.length===20&&magic(b,'CIA1'),'动画索引需为 20 字节 CIA1');const d=view(b);assert(d.getUint16(4,true)===96&&d.getUint16(6,true)===96&&d.getUint16(8,true)===38&&d.getUint16(10,true)===0&&(d.getUint32(16,true)>>>6)===0,'动画索引字段无效');}
+  function cipk(entries) {
+    assert(entries.length>=1&&entries.length<=256,'图标包最多包含 256 个文件，请减少素材数量');
+    const parts=[utf8('CIPK'),u32(entries.length)],seen=new Set();
+    for(const {name,data} of entries){assert(/^[A-Za-z0-9_]+\.bin$/.test(name)&&name.length<=64&&!seen.has(name),'文件名重复或不符合图标包规范：'+name);seen.add(name);
+      assert(data.length>0&&data.length<=(name.endsWith('_anim.bin')?1048576:524288),'文件超过大小限制：'+name);
+      parts.push(u32(data.length),new Uint8Array([name.length]),utf8(name),data);
+    }const bytes=concat(parts);assert(bytes.length<=0xffffff,'图标包超过 16 MiB 容器上限，请减少素材');return bytes;
+  }
+  function nativeRGBA(pixels,w=96,h=96) {
+    assert(pixels.length===w*h*4,'图片像素长度错误');const out=new Uint8Array(12+pixels.length),d=view(out);out.set([0x19,0x10,0,0]);d.setUint16(4,w,true);d.setUint16(6,h,true);d.setUint32(8,w*4,true);
+    for(let i=0;i<pixels.length;i+=4){out[12+i]=pixels[i+2];out[13+i]=pixels[i+1];out[14+i]=pixels[i];out[15+i]=pixels[i+3];}return out;
+  }
+  async function makeAnimation(frames,delays,plays,source) {
+    assert(frames.length>=1&&frames.length<=256&&frames.length===delays.length,'GIF 帧数需为 1–256');
+    const {palette,indices}=quantize(frames),blocks=indices.map(packBits),payload=1084+12*frames.length;
+    const header=new Uint8Array(60),d=view(header);header.set(utf8('DGF1'));[96,96,frames.length,0].forEach((n,i)=>d.setUint16(4+i*2,n,true));
+    d.setUint32(12,delays.reduce((a,b)=>a+b,0),true);d.setUint32(16,plays,true);d.setUint32(20,1084,true);d.setUint32(24,payload,true);header.set(await sha256(source),28);
+    const table=new Uint8Array(frames.length*12);let offset=payload;
+    blocks.forEach((block,i)=>{const t=view(table);t.setUint32(i*12,delays[i],true);t.setUint32(i*12+4,offset,true);t.setUint32(i*12+8,block.length,true);offset+=block.length;});
+    const result=concat([header,palette,table,...blocks]);validateAnimation(result);return result;
+  }
+  const colorKey=(r,g,b,a)=>a===0?0:1+(r>>3)+(g>>3)*32+(b>>3)*1024+(a>>4)*32768;
+  function quantize(frames) {
+    const histogram=new Map();
+    for(const rgba of frames){for(let i=0;i<rgba.length;i+=4){let r=rgba[i],g=rgba[i+1],b=rgba[i+2],a=rgba[i+3];if(!a)r=g=b=0;const key=colorKey(r,g,b,a);let p=histogram.get(key);if(!p){p={key,count:0,sums:[0,0,0,0]};histogram.set(key,p);}p.count++;p.sums[0]+=r;p.sums[1]+=g;p.sums[2]+=b;p.sums[3]+=a;}}
+    const points=[...histogram.values()].filter(p=>p.key!==0);points.forEach(p=>p.color=p.sums.map(x=>x/p.count));
+    const describe=list=>{let n=0;const min=[255,255,255,255],max=[0,0,0,0];for(const p of list){n+=p.count;for(let c=0;c<4;c++){min[c]=Math.min(min[c],p.color[c]);max[c]=Math.max(max[c],p.color[c]);}}const ranges=max.map((x,i)=>x-min[i]),axis=ranges.indexOf(Math.max(...ranges));return {list,axis,score:ranges[axis]*Math.sqrt(n)};};
+    const boxes=points.length?[describe(points)]:[];
+    while(boxes.length<255){let at=-1,score=-1;for(let i=0;i<boxes.length;i++)if(boxes[i].list.length>1&&boxes[i].score>score){score=boxes[i].score;at=i;}if(at<0)break;
+      const box=boxes.splice(at,1)[0],list=box.list.sort((a,b)=>a.color[box.axis]-b.color[box.axis]||a.key-b.key),total=list.reduce((n,p)=>n+p.count,0);let sum=0,split=1;
+      for(let i=0;i<list.length-1;i++){sum+=list[i].count;split=i+1;if(sum>=total/2)break;}boxes.push(describe(list.slice(0,split)),describe(list.slice(split)));
+    }
+    const colors=boxes.map(box=>{const sums=[0,0,0,0];let n=0;for(const p of box.list){n+=p.count;p.sums.forEach((v,i)=>sums[i]+=v);}return {color:sums.map(v=>Math.round(v/n)),points:box.list};}).sort((a,b)=>{for(let i=0;i<4;i++)if(a.color[i]!==b.color[i])return a.color[i]-b.color[i];return 0;});
+    const palette=new Uint8Array(1024),lookup=new Map([[0,0]]);colors.forEach(({color:[r,g,b,a],points},i)=>{const slot=i+1;palette.set([b,g,r,a],slot*4);for(const p of points)lookup.set(p.key,slot);});
+    const indices=frames.map(rgba=>{const out=new Uint8Array(rgba.length/4);for(let i=0;i<out.length;i++){const at=i*4;out[i]=lookup.get(colorKey(rgba[at],rgba[at+1],rgba[at+2],rgba[at+3]));}return out;});return {palette,indices};
+  }
+  function xiaomiRLE(bytes) {
+    const out=[];let at=0;
+    while(at<bytes.length){let run=1;while(run<127&&at+run<bytes.length&&bytes[at+run]===bytes[at])run++;
+      if(run>=3){out.push(run,bytes[at]);at+=run;continue;}
+      const start=at;at+=run;while(at<bytes.length&&at-start<127){if(at+2<bytes.length&&bytes[at]===bytes[at+1]&&bytes[at]===bytes[at+2])break;at++;}
+      out.push(128|(at-start));for(let i=start;i<at;i++)out.push(bytes[i]);
+    }return new Uint8Array(out);
+  }
+  function previewBlock(rgba,w=336,h=480) {
+    const {palette,indices}=quantize([rgba]),raw=concat([palette,indices[0]]),stream=concat([u32(0x5aa521e0),u32(raw.length*16+1),xiaomiRLE(raw)]),header=new Uint8Array(12),d=view(header);
+    header.set([0x10,0x04,0,0]);d.setUint16(4,w,true);d.setUint16(6,h,true);d.setUint32(8,stream.length,true);return concat([header,stream]);
+  }
+  async function identifier(name) {const digest=await sha256(utf8('cube-system-icons-delivery/'+name));let n=0;for(let i=0;i<6;i++)n+=digest[i]*2**(8*i);return String(n%1000000000000).padStart(12,'0');}
+  function p67(files,preview,name,id) {
+    assert(/^\d{12}$/.test(id),'表盘 ID 必须为 12 位十进制数字');assert(files.length===2&&files[0].name==='main.lua'&&files[1].name==='pack.bin','表盘资源顺序错误');
+    const title=utf8('图标投递·'+clipUTF8(name,45));assert(title.length<=59,'表盘标题过长');
+    const props=0x158+16*files.length,thumb=props+16;let cursor=thumb+preview.length;
+    const blocks=files.map(file=>{const path=utf8('_lua/xiaomi-band-10-pro/'+file.name);assert(path.length<=255&&file.data.length<=0xffffff,'表盘资源超过长度限制');const block=concat([u32((file.data.length|(path.length<<24))>>>0),new Uint8Array(16),path,file.data]);const result={offset:cursor,block};cursor+=block.length;return result;});
+    const out=new Uint8Array(cursor),d=view(out);d.setUint32(0,0x1234a55a,true);d.setUint32(4,0x00010000,true);d.setUint32(0x10,0x800,true);d.setUint32(0x14,0x10000,true);d.setUint16(0x1c,1,true);d.setUint32(0x20,thumb,true);out.set(utf8(id),0x28);out.set(title,0x68);out.set(title,0x100);
+    const pairs=[[0x80000000,thumb],[1,0x148],[0,0x158],[0,0x158],[0,0x158],[0,0x158],[files.length,0x158],[0,props],[0,props],[0,props],[0,props]];
+    pairs.forEach(([n,at],i)=>{d.setUint32(0xa8+i*8,n,true);d.setUint32(0xac+i*8,at,true);});
+    const record=(at,index,type,offset,size)=>{d.setUint16(at,index,true);out[at+3]=type;d.setUint32(at+8,offset,true);d.setUint32(at+12,size,true);};
+    record(0x148,0,0,props,16);blocks.forEach(({offset,block},i)=>{record(0x158+i*16,i,5,offset,block.length);out.set(block,offset);});record(props,0,5,0,0);out.set(preview,thumb);return out;
+  }
+  async function delivery(name,entries,preview) {validName(name);const id=await identifier(name),script=MAKER_DATA.lua.replace('"__PACK_NAME__"',()=>JSON.stringify(name)).replace('"__PACK_ID__"',()=>JSON.stringify(id));return {bytes:p67([{name:'main.lua',data:utf8(script)},{name:'pack.bin',data:cipk(entries)}],preview,name,id),id,script};}
+  window.CubeFormats={assert,utf8,view,concat,magic,validName,sha256,sha256Fallback,validateStatic,validateAnimation,validateIndex,packBits,unpackBits,animationIndex,nativeRGBA,makeAnimation,quantize,previewBlock,identifier,p67,cipk,delivery};
+})();
+
+</script>
+<script>
+/* SPDX-License-Identifier: AGPL-3.0-only */
+(() => {
+  'use strict';
+  const F=CubeFormats;
+  const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+  function checkAbort(signal){if(signal?.aborted)throw new DOMException('已取消','AbortError');}
+  function sanitizeSVG(text) {
+    F.assert(!/<!DOCTYPE|<!ENTITY/i.test(text),'SVG 请使用不含外部文档声明的独立文件');
+    const doc=new DOMParser().parseFromString(text,'image/svg+xml');
+    F.assert(!doc.querySelector('parsererror')&&doc.documentElement.localName==='svg','SVG 文件无法解析');
+    for(const node of doc.querySelectorAll('*')){
+      F.assert(!['script','foreignObject','iframe','object','embed'].includes(node.localName),'SVG 请移除脚本和嵌入网页');
+      for(const a of node.attributes){
+        F.assert(!/^on/i.test(a.name),'SVG 请移除事件脚本');
+        if(/(?:^|:)href$/i.test(a.name))F.assert(a.value.startsWith('#')||/^data:image\/(?:png|jpeg|webp);base64,/i.test(a.value),'SVG 请移除外部图片和链接');
+      }
+    }
+    F.assert(!/@import|url\(\s*["']?(?:https?:|\/\/|file:|javascript:)/i.test(text),'SVG 请移除外部样式资源');
+    return new XMLSerializer().serializeToString(doc);
+  }
+  async function loadImage(file) {
+    const svg=/\.svg$/i.test(file.name),blob=svg?new Blob([sanitizeSVG(await file.text())],{type:'image/svg+xml'}):file;
+    const url=URL.createObjectURL(blob),image=new Image();
+    try{image.src=url;await image.decode();F.assert(image.naturalWidth>0&&image.naturalHeight>0&&image.naturalWidth<=4096&&image.naturalHeight<=4096,'图片尺寸需在 4096×4096 以内');return {image,url};}
+    catch(e){URL.revokeObjectURL(url);throw e;}
+  }
+  function roundedPixels(image,size=96) {
+    const big=canvas(size*4,size*4),ctx=big.getContext('2d',{willReadFrequently:true}),center=size*2,radius=Math.floor(Math.round(size*100/112)/2)*4;
+    ctx.beginPath();ctx.arc(center,center,radius,0,Math.PI*2);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    const width=image.naturalWidth||image.width,height=image.naturalHeight||image.height,factor=Math.max(big.width/width,big.height/height);
+    ctx.drawImage(image,(big.width-width*factor)/2,(big.height-height*factor)/2,width*factor,height*factor);
+    const result=canvas(size,size),r=result.getContext('2d',{willReadFrequently:true});r.imageSmoothingQuality='high';r.drawImage(big,0,0,size,size);return r.getImageData(0,0,size,size).data;
+  }
+  function nativePreview(bytes) {
+    if(F.magic(bytes,'DGF1')){
+      const meta=F.validateAnimation(bytes),first=meta.records[0],indices=F.unpackBits(bytes.subarray(first.offset,first.offset+first.size)),rgba=new Uint8ClampedArray(9216*4);
+      indices.forEach((index,i)=>{const p=60+index*4;rgba.set([bytes[p+2],bytes[p+1],bytes[p],bytes[p+3]],i*4);});return rgbaURL(rgba,96,96);
+    }
+    const {width:w,height:h,format:cf,stride}=F.validateStatic(bytes);
+    if(![10,15,16].includes(cf))return null;
+    const rgba=new Uint8ClampedArray(w*h*4),data=cf===10?1036:12;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const out=(y*w+x)*4,at=data+y*stride+x*(cf===16?4:cf===15?3:1);
+      if(cf===10){const p=12+bytes[at]*4;rgba.set([bytes[p+2],bytes[p+1],bytes[p],bytes[p+3]],out);}
+      else rgba.set([bytes[at+2],bytes[at+1],bytes[at],cf===16?bytes[at+3]:255],out);
+    }return rgbaURL(rgba,w,h);
+  }
+  function rgbaURL(rgba,w,h){const c=canvas(w,h);c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba),w,h),0,0);return c.toDataURL('image/png');}
+  async function gif(file,signal,onProgress=()=>{}) {
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    F.assert(F.magic(bytes,'GIF87a')||F.magic(bytes,'GIF89a'),'GIF 文件头无效');
+    const parsed=GIFLib.parseGIF(bytes.buffer),{width,height,backgroundColorIndex:bg}=parsed.lsd;
+    F.assert(width>=1&&height>=1&&width<=2048&&height<=2048,'GIF 尺寸需在 2048×2048 以内');
+    const raw=[];let control=null,plays=1;
+    for(const block of parsed.frames){
+      if(block.gce)control=block.gce;
+      if(block.application&&['NETSCAPE2.0','ANIMEXTS1.0'].includes(block.application.id)){
+        const b=block.application.blocks;F.assert(b.length>=3&&b[0]===1,'GIF 循环次数记录不完整');const repeat=b[1]|b[2]<<8;plays=repeat===0?0:repeat+1;
+      }
+      if(block.image){raw.push({...block,gce:block.gce||control});control=null;}
+    }
+    F.assert(raw.length>=1&&raw.length<=256,'GIF 需包含 1–256 帧，文件不会被自动抽帧');
+    const screen=canvas(width,height),ctx=screen.getContext('2d',{willReadFrequently:true}),patch=canvas(1,1),frames=[],delays=[];
+    const firstTransparent=raw[0].gce?.extras.transparentColorGiven;
+    const background=parsed.gct?.[bg]||[0,0,0];
+    function clear(x,y,w,h,transparent){ctx.clearRect(x,y,w,h);if(!transparent){ctx.fillStyle=`rgb(${background.join(',')})`;ctx.fillRect(x,y,w,h);}}
+    clear(0,0,width,height,firstTransparent);
+    let previous=null,saved=null;
+    for(let i=0;i<raw.length;i++){
+      checkAbort(signal);const item=raw[i],delay=(item.gce?.delay||0)*10;
+      F.assert(delay>=1&&delay<=60000,`GIF 第 ${i+1} 帧需包含 1–60000 ms 的有效时长`);
+      if(previous?.disposalType===2)clear(previous.dims.left,previous.dims.top,previous.dims.width,previous.dims.height,previous.transparentIndex!==undefined||firstTransparent);
+      else if(previous?.disposalType===3&&saved)ctx.putImageData(saved,0,0);
+      const frame=GIFLib.decompressFrame(item,parsed.gct,true),d=frame.dims;
+      F.assert(d.width>0&&d.height>0&&d.left+d.width<=width&&d.top+d.height<=height&&frame.patch.length===d.width*d.height*4,'GIF 帧超出画布或数据不完整');
+      saved=frame.disposalType===3?ctx.getImageData(0,0,width,height):null;
+      patch.width=d.width;patch.height=d.height;patch.getContext('2d').putImageData(new ImageData(frame.patch,d.width,d.height),0,0);
+      ctx.drawImage(patch,d.left,d.top);frames.push(roundedPixels(screen));delays.push(delay);previous=frame;
+      onProgress(i+1,raw.length);await pause();
+    }
+    checkAbort(signal);const animation=await F.makeAnimation(frames,delays,plays,bytes);
+    return {poster:F.nativeRGBA(frames[0]),animation,frames:frames.length,cycle:delays.reduce((a,b)=>a+b,0),plays};
+  }
+  async function collect(rows,{signal,onProgress=()=>{}}={}) {
+    const posters=new Map(),animations=new Map(),explicit=new Set(),details=[];
+    F.assert(rows.length>0,'请先添加图标素材');
+    for(let i=0;i<rows.length;i++){
+      checkAbort(signal);const row=rows[i];F.assert(!row.error,row.error||'素材无效');
+      if(row.kind==='index'){F.validateIndex(new Uint8Array(await row.file.arrayBuffer()));continue;}
+      F.assert(row.stem&&MAKER_DATA.allowed.includes(row.stem),`请为 ${row.file.name} 选择对应图标`);
+      const desktop=MAKER_DATA.stems.includes(row.stem),animated=row.kind==='gif'||row.kind==='animation';
+      F.assert(!animated||desktop,'动态图标只适用于桌面应用');
+      onProgress(`处理 ${i+1} / ${rows.length} · ${row.file.name}`);
+      if(animated){
+        F.assert(!animations.has(row.stem),'同一图标只能提供一份动画：'+row.stem);
+        if(row.kind==='gif'){
+          const result=await gif(row.file,signal,(n,total)=>onProgress(`转换 ${row.file.name} · ${n} / ${total} 帧`));
+          animations.set(row.stem,result.animation);if(!posters.has(row.stem))posters.set(row.stem,result.poster);details.push({stem:row.stem,frames:result.frames,cycle:result.cycle});
+        }else{const data=new Uint8Array(await row.file.arrayBuffer()),meta=F.validateAnimation(data);animations.set(row.stem,data);details.push({stem:row.stem,frames:meta.frames,cycle:meta.cycle});}
+      }else{
+        F.assert(!explicit.has(row.stem),'同一图标重复提供静态封面：'+row.stem);explicit.add(row.stem);
+        let data;
+        if(row.kind==='native'){data=new Uint8Array(await row.file.arrayBuffer());F.validateStatic(data);}
+        else{F.assert(desktop,'系统 UI 素材请使用保留原尺寸的原生 BIN');const loaded=await loadImage(row.file);try{data=F.nativeRGBA(roundedPixels(loaded.image));}finally{URL.revokeObjectURL(loaded.url);}}
+        posters.set(row.stem,data);
+      }
+      await pause();
+    }
+    F.assert(posters.size>0,'至少需要一个静态图标或 GIF 封面');
+    for(const [stem]of animations){F.assert(posters.has(stem),'原生动画需配套静态封面：'+stem);F.validateStatic(posters.get(stem),true);}
+    const entries=[...posters].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([stem,data])=>({name:stem+'.bin',data}));
+    for(const [stem,data]of [...animations].sort(([a],[b])=>a<b?-1:a>b?1:0))entries.push({name:stem+'_anim.bin',data});
+    entries.push({name:'animations.bin',data:F.animationIndex([...animations.keys()])});
+    F.cipk(entries);return {entries,details};
+  }
+  window.CubeMedia={loadImage,roundedPixels,nativePreview,rgbaURL,gif,collect,sanitizeSVG,canvas};
+})();
+
+</script>
+<script>
+/* SPDX-License-Identifier: AGPL-3.0-only */
+(() => {
+  'use strict';
+  const F=CubeFormats,M=CubeMedia,$=id=>document.getElementById(id);
+  const state={rows:[],busy:false,abort:null,lastURL:null,next:1};
+  const formats={image:'自动转 96×96',gif:'GIF → DGF1 动画',native:'原生 BIN · 保留原尺寸',animation:'原生 DGF1 动画',index:'动画索引 · 导出时更新'};
+  const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';
+  function status(text='',error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+  function invalidate(){if(state.lastURL){URL.revokeObjectURL(state.lastURL);state.lastURL=null;}$('result').classList.remove('visible');}
+  function nameError(){try{F.validName($('pack-name').value);return '';}catch(e){return e.message;}}
+  function setBusy(value){state.busy=value;$('export-card').classList.toggle('busy',value);$('cancel').style.display=value&&state.abort?'flex':'none';$('export').setAttribute('aria-busy',String(value));$('pack-name').disabled=value;$('demo').disabled=value;$('choose-files').disabled=value;$('choose-folder').disabled=value;$('clear').disabled=value||!state.rows.length;for(const node of $('asset-list').querySelectorAll('select,button'))node.disabled=value||node.dataset.fixed==='true';update();}
+  function rounded(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+  function drawPreview(){
+    const c=$('watch-preview'),ctx=c.getContext('2d',{willReadFrequently:true}),name=$('pack-name').value||'图标包名称';
+    ctx.clearRect(0,0,336,480);rounded(ctx,0,0,336,480,48,'#000');ctx.textAlign='center';ctx.textBaseline='middle';
+    const label=(text,y,font,color,max=286)=>{ctx.font=`${font}px "Noto Sans CJK SC","Microsoft YaHei",sans-serif`;const chars=[...text];let result=text;while(ctx.measureText(result).width>max&&chars.length){chars.pop();result=chars.join('')+'…';}ctx.fillStyle=color;ctx.fillText(result,168,y);};
+    label('图标投递',65,34,'#ffffff');label(name,110,26,'#c7b4f4',270);
+    rounded(ctx,16,155,304,130,24,'#17191e','#292c34');label('准备就绪',205,22,'#fff');label('等待开始投递',242,18,'#a4a9b5');
+    rounded(ctx,16,318,304,64,24,'#a9ebcd');label('投递图标',350,24,'#183c30');
+    label('投递后进入 Cube 选择图标包',405,18,'#adb2bd',300);label('覆盖同名包前先恢复系统图标',433,17,'#777e8d',300);
+    return c;
+  }
+  function update(){
+    const name=$('pack-name').value,bytes=F.utf8(name).length,error=nameError(),rows=state.rows;
+    $('name-counter').textContent=bytes+' / 63 字节';$('name-counter').classList.toggle('invalid',bytes>63);
+    $('pack-name').setAttribute('aria-invalid',String(name!==''&&!!error));$('name-error').textContent=name?error:'';
+    $('target-path').textContent='/data/cube/system-icons/icon/'+(name||'<图标包名称>')+'/';
+    $('asset-count').textContent=rows.length+' 项';$('empty').classList.toggle('hidden',rows.length>0);$('clear').disabled=state.busy||!rows.length;
+    $('static-count').textContent=rows.filter(r=>['image','native'].includes(r.kind)).length;
+    $('dynamic-count').textContent=rows.filter(r=>['gif','animation'].includes(r.kind)).length;
+    const unknown=rows.filter(r=>!r.error&&r.kind!=='index'&&!r.stem).length,broken=rows.filter(r=>r.error).length;
+    $('export').disabled=state.busy||!!error||!rows.length||unknown>0||broken>0;
+    $('export-label').textContent=state.busy?(state.abort?'正在制作…':'正在读取素材…'):'生成 Lua 表盘 .bin';
+    $('export-hint').textContent=!name?'填写名称并添加素材后即可生成':error?'请先调整图标包名称':!rows.length?'添加素材后即可生成':broken?`有 ${broken} 个素材无法读取，请移除或更换`:unknown?`还有 ${unknown} 个文件需要选择对应图标`:'生成后作为表盘安装，在手环上点击投递';
+    drawPreview();
+  }
+  function option(value,text){const o=document.createElement('option');o.value=value;o.textContent=text;return o;}
+  function renderRows(){
+    const list=$('asset-list'),top=list.scrollTop;list.replaceChildren();
+    for(const row of state.rows){
+      const item=document.createElement('div');item.className='asset-row'+(row.error?' error':'');
+      const thumb=document.createElement('div');thumb.className='thumb';
+      if(row.preview){const image=document.createElement('img');image.src=row.preview;image.alt='';image.loading='lazy';image.decoding='async';thumb.append(image);}else thumb.textContent=row.kind==='index'?'CIA1':'BIN';
+      const info=document.createElement('div');info.className='asset-info';const title=document.createElement('div');title.className='file-name';title.textContent=row.file.name;title.title=row.file.name;
+      const meta=document.createElement('div');meta.className='file-meta'+(row.error?' bad':'');meta.textContent=row.error||`${formats[row.kind]} · ${size(row.file.size)}`;info.append(title,meta);
+      const select=document.createElement('select');select.setAttribute('aria-label',row.file.name+' 对应图标');
+      if(row.kind==='index'){select.append(option('__index','动画索引（自动生成）'));select.disabled=true;select.dataset.fixed='true';}
+      else{
+        select.append(option('','选择对应图标…'));const group=document.createElement('optgroup');group.label='桌面应用';
+        for(const stem of MAKER_DATA.stems)group.append(option(stem,(MAKER_DATA.labels[stem]||stem)+(MAKER_DATA.labels[stem]?' · '+stem:'')));
+        select.append(group);
+        if(row.kind==='native'){const sys=document.createElement('optgroup');sys.label='系统 UI 素材（保留原尺寸）';for(const stem of MAKER_DATA.systemStems)sys.append(option(stem,MAKER_DATA.labels[stem]||stem));select.append(sys);}
+        select.value=row.stem;select.disabled=state.busy;
+        select.addEventListener('change',()=>{row.stem=select.value;invalidate();status();update();});
+      }
+      const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','移除 '+row.file.name);remove.disabled=state.busy;
+      remove.addEventListener('click',()=>{if(row.preview?.startsWith('blob:'))URL.revokeObjectURL(row.preview);state.rows=state.rows.filter(r=>r.id!==row.id);invalidate();status();renderRows();update();});
+      item.append(thumb,info,select,remove);list.append(item);
+    }list.scrollTop=top;
+  }
+  async function inspect(file){
+    const row={id:state.next++,file,kind:'native',stem:'',preview:null,error:null};
+    const ext=file.name.split('.').pop().toLowerCase(),base=file.name.replace(/\.[^.]+$/,'').toLowerCase();
+    let guess=base.replace(/_anim$/,'');if(MAKER_DATA.allowed.includes(guess))row.stem=guess;
+    try{
+      F.assert(file.size>0&&file.size<=16*1048576,'单个素材需在 16 MiB 以内且不能为空');
+      if(ext==='bin'){
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        if(base==='animations'||F.magic(bytes,'CIA1')){F.validateIndex(bytes);row.kind='index';row.stem='';}
+        else if(F.magic(bytes,'DGF1')){F.validateAnimation(bytes);row.kind='animation';row.preview=M.nativePreview(bytes);}
+        else{F.validateStatic(bytes);row.kind='native';row.preview=M.nativePreview(bytes);}
+      }else if(ext==='gif'){row.kind='gif';row.preview=URL.createObjectURL(file);}
+      else if(ext==='png'||ext==='svg'){row.kind='image';const result=await M.loadImage(file);row.preview=result.url;}
+      else throw new Error('请选择 PNG、SVG、GIF 或原生 BIN');
+      if(row.kind!=='native'&&row.kind!=='index'&&!MAKER_DATA.stems.includes(row.stem))row.stem='';
+    }catch(e){row.error=e.message;}
+    return row;
+  }
+  async function addFiles(files){
+    if(state.busy)return;files=Array.from(files).filter(f=>!f.name.startsWith('.')&&/\.(png|svg|gif|bin)$/i.test(f.name));
+    if(!files.length){status('没有找到 PNG、SVG、GIF 或 BIN 素材',true);return;}
+    if(state.rows.reduce((n,r)=>n+r.file.size,0)+files.reduce((n,f)=>n+f.size,0)>64*1048576){status('一次请选择总计不超过 64 MiB 的素材',true);return;}
+    invalidate();setBusy(true);let skipped=0;
+    try{for(let i=0;i<files.length;i++){
+      if(state.rows.some(r=>r.file.name===files[i].name)){skipped++;continue;}
+      status(`读取素材 ${i+1} / ${files.length}`);state.rows.push(await inspect(files[i]));renderRows();await new Promise(r=>setTimeout(r,0));
+    }status(skipped?`已跳过 ${skipped} 个同名文件；如需更换，请先移除旧素材`:'');}
+    finally{setBusy(false);renderRows();update();$('files').value='';$('folder').value='';}
+  }
+  async function exportPackage(){
+    if(state.busy)return;const name=$('pack-name').value;
+    try{F.validName(name);}catch(e){status(e.message,true);return;}
+    const snapshot=state.rows.map(r=>({...r}));invalidate();state.abort=new AbortController();setBusy(true);status('正在准备素材…');
+    try{
+      const {entries}=await M.collect(snapshot,{signal:state.abort.signal,onProgress:text=>status(text)});
+      if(state.abort.signal.aborted)throw new DOMException('已取消','AbortError');
+      status('生成表盘预览与投递包…');await new Promise(r=>setTimeout(r,0));
+      const c=drawPreview(),preview=F.previewBlock(c.getContext('2d').getImageData(0,0,c.width,c.height).data),result=await F.delivery(name,entries,preview);
+      if(state.abort.signal.aborted)throw new DOMException('已取消','AbortError');
+      const safe=name.replace(/[<>"|?*]/g,'_').replace(/[ .]+$/g,'')||'Icons',filename=`cube-icons-${safe}.bin`,blob=new Blob([result.bytes],{type:'application/octet-stream'}),url=URL.createObjectURL(blob);
+      state.lastURL=url;$('download-again').href=url;$('download-again').download=filename;$('result-name').textContent=`${filename} · ${size(result.bytes.length)} · ${entries.length} 个文件`;$('result').classList.add('visible');
+      const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();status('制作完成。在手环上打开表盘，点击“投递图标”。');
+    }catch(e){status(e.name==='AbortError'?'已取消制作':e.message,e.name!=='AbortError');}
+    finally{state.abort=null;setBusy(false);renderRows();update();}
+  }
+  async function collectDrop(transfer){
+    const result=[];
+    async function walk(entry){
+      if(entry.isFile){const file=await new Promise((yes,no)=>entry.file(yes,no));result.push(file);}
+      else if(entry.isDirectory){const reader=entry.createReader();for(;;){const list=await new Promise((yes,no)=>reader.readEntries(yes,no));if(!list.length)break;for(const child of list)await walk(child);}}
+    }
+    const entries=Array.from(transfer.items||[]).map(x=>x.webkitGetAsEntry?.()).filter(Boolean);
+    if(entries.length){for(const entry of entries)await walk(entry);return result;}return Array.from(transfer.files||[]);
+  }
+  const demoSVG=(background,body)=>`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="45" fill="${background}"/>${body}</svg>`;
+  $('demo').addEventListener('click',()=>{
+    if(!$('pack-name').value)$('pack-name').value='晴日图标';
+    const samples={
+      'alarm.svg':demoSVG('#aaf0d0','<g fill="none" stroke="#199d76" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="48" r="25"/><path d="M48 30v18l14 8"/></g>'),
+      'weather.svg':demoSVG('#ffe4a0','<circle cx="39" cy="37" r="15" fill="#efad2c"/><path d="M31 67a14 14 0 0 1-1-28 19 19 0 0 1 36 0 14 14 0 0 1 0 28Z" fill="#fff"/>'),
+      'heartrate.svg':demoSVG('#ffc0d2','<path d="M48 74 24 51C8 35 30 16 48 34c18-18 40 1 24 17Z" fill="#ed5482"/><path d="M21 48h16l6-11 9 23 6-12h17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
+      'settings.svg':demoSVG('#ddc7ff','<g fill="#9863df" transform="translate(48 48)"><circle r="23"/>'+Array.from({length:8},(_,i)=>`<rect x="-5" y="-31" width="10" height="15" rx="2" transform="rotate(${i*45})"/>`).join('')+'<circle r="10" fill="#ddc7ff"/></g>')
+    };
+    addFiles(Object.entries(samples).map(([name,svg])=>new File([svg],name,{type:'image/svg+xml'})));
+  });
+  $('choose-files').addEventListener('click',e=>{e.stopPropagation();$('files').click();});$('choose-folder').addEventListener('click',e=>{e.stopPropagation();$('folder').click();});
+  $('files').addEventListener('change',e=>addFiles(e.target.files));$('folder').addEventListener('change',e=>addFiles(e.target.files));
+  const drop=$('drop-zone');drop.addEventListener('click',e=>{if(!e.target.closest('button')&&!state.busy)$('files').click();});drop.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!state.busy){e.preventDefault();$('files').click();}});
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',async e=>{e.preventDefault();drop.classList.remove('drag');if(state.busy)return;try{await addFiles(await collectDrop(e.dataTransfer));}catch{status('无法读取拖入的目录，请使用“选择文件夹”',true);}});
+  document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+  $('pack-name').addEventListener('input',()=>{invalidate();status();update();});$('pack-name').addEventListener('blur',()=>{if($('pack-name').value&&nameError())$('name-error').textContent=nameError();});
+  $('clear').addEventListener('click',()=>{for(const r of state.rows)if(r.preview?.startsWith('blob:'))URL.revokeObjectURL(r.preview);state.rows=[];invalidate();status();renderRows();update();});
+  $('export').addEventListener('click',exportPackage);$('cancel').addEventListener('click',()=>state.abort?.abort());
+  $('copy-path').addEventListener('click',async()=>{try{F.validName($('pack-name').value);const text=$('target-path').textContent;if(navigator.clipboard)await navigator.clipboard.writeText(text);else{const n=document.createElement('textarea');n.value=text;document.body.append(n);n.select();document.execCommand('copy');n.remove();}status('投递路径已复制');}catch{status('请先填写有效的图标包名称',true);}});
+  if(!('webkitdirectory' in $('folder')))$('choose-folder').classList.add('hidden');
+  $('brand-logo').src=MAKER_DATA.logo;$('third-party').textContent=MAKER_DATA.licenses;update();
+  document.fonts?.ready.then(drawPreview);
+  window.CubeIconMaker={formats:F,media:M,drawPreview};
+})();
+
+</script>
+</body></html>
