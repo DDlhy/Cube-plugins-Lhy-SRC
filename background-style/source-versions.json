@@ -1,0 +1,35 @@
+{
+  "cube": {
+    "repository": "https://github.com/Chaos-Module/Cube",
+    "revision": "656ffc493f02ed369753a13c41394b6e786eacfc"
+  },
+  "chaos": {
+    "repository": "https://github.com/WenHuaYiYang/Chaos-Module",
+    "revision": "b2dcd6b9315552d5becce52a2181cc322f8f9a51"
+  },
+  "cube_plugins": {
+    "repository": "https://github.com/Chaos-Module/Cube-plugins",
+    "revision": "0dc8560aaae180676bf74698b371f8a8d4c32349",
+    "pinned_cube_validator": "f5751596f7c5fef6d0b051faefdfba2b68dfb292"
+  },
+  "compiler": {
+    "zig": "0.13.0",
+    "rust": "1.85.1"
+  },
+  "firmware": {
+    "ap_sha256": "519307675665e4866d722a8119a98589c397b614ac3294cb87bfc86de45756ec",
+    "ota_sha256": "a4ce8564778624f8287ea91015867dc1725b649fbc10f2c4fa4b6813af7bc4d9",
+    "included": false
+  },
+  "feature": {
+    "version": "1.0.1",
+    "version_code": 2,
+    "adaptations": [
+      "cube_cc_buttons.inc",
+      "cube_cc_pixels.h",
+      "notification_icon.inc",
+      "engine.c"
+    ],
+    "vendor_seam": "vendor/chaos/supervisor/corona_blur.c:CUBE_CC_BUTTONS_IMPLEMENTATION"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "background-style",
+  "name": "背景样式",
+  "version": "1.0.1",
+  "version_code": 2,
+  "abi": 1,
+  "target": "band10pro-3.101.043",
+  "permissions": "full",
+  "icon": "icon.bin",
+  "module": "module.ko"
+}
